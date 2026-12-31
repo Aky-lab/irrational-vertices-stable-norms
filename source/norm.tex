@@ -1,0 +1,150 @@
+\section{Prescribing every facet at once}\label{sec:norm}
+
+We prove Theorem~\ref{thm:ball}. The issue is to impose all the
+supporting inequalities of the prescribed polytope simultaneously
+while attaining the exact cost at each vertex. The following lemma
+converts the winding bound into a local estimate for closed forms.
+All forms called constant below are constant in the standard flat
+coordinates.
+
+\begin{lem}[Local supporting forms]\label{lem:forms}
+Take the data of Theorem~\ref{thm:wind} for one rotation $v$ and
+let $K_*$ be the closure of its designated orbit in $\T^{d+1}$.
+Let $\lambda>0$ and let $\cF$ be any finite family of constant
+covectors satisfying
+\[
+                        |a(v,1)|\le\lambda \qquad(a\in\cF).
+\]
+There are a smooth Riemannian metric $g_*$ on a neighborhood of
+$K_*$ and globally Lipschitz periodic functions $f_a$ with
+\[
+       |X|_{g_*}=\lambda\ \text{on }K_*,\qquad
+       |a+df_a|_{g_*^*}\le1\quad\text{a.e.\ on that neighborhood}.
+\]
+\end{lem}
+\begin{proof}
+For each $a$ we may first change its sign to arrange
+$0\le\theta_a=a(v,1)\le\lambda$. Set $\omega=a-\theta_a\,dt$.
+Then $\omega(v,1)=0$, so the single-component winding estimate gives
+\[
+           \left|\int_\gamma\omega\right|\le C(1+\cE(\gamma))
+\]
+for all paths. Take the same $C>0$ for the finite family. Let $u$ be
+the infimum of $C\cE(\gamma)-\int_\gamma\omega$ over all paths from
+any starting point to the argument of $u$, with arbitrary duration.
+It lies between $-C$ and zero. By concatenation it is Lipschitz,
+using unit-speed short segments. Testing with every constant velocity
+at points of differentiability and optimizing the quadratic gives
+\begin{equation}\label{eq:dual}
+        b(X)+(4C)^{-1}|b|^2\le C U,\qquad b=\omega+du
+\end{equation}
+almost everywhere. Norms on covectors in this proof without subscripts
+are Euclidean.
+
+Let $\varphi_s$ denote the flow of $X$. For a common positive time
+$T$ to be chosen, set
+\begin{align*}
+ f_a(x)&=\frac1T\int_0^T
+   \left(u(\varphi_s x)+\int_0^s\omega(X)(\varphi_r x)\,dr\right)ds,\\
+ W_T(x)&=\frac1T\int_0^T U(\varphi_s x)\,ds .
+\end{align*}
+Here $x$ denotes the full space-time point. The form
+$\xi=\omega+df_a$ is almost everywhere the average of
+$\varphi_s^*b$ for $0\le s\le T$. This follows by the chain rule
+and Fubini, or by writing the inner integral as the difference of
+linear primitives on lifts. Since $D\varphi_s$ carries $X$ to $X$,
+the average of \eqref{eq:dual} gives
+\begin{equation}\label{eq:average}
+        \xi(X)+c_T|\xi|^2\le C W_T
+\end{equation}
+with $c_T>0$ by Jensen's inequality and the uniform derivative bound
+on this finite interval.
+
+In addition $\xi(X)$ has the continuous representative
+\[
+  \frac1T\left(u(\varphi_T x)-u(x)+
+                      \int_0^T\omega(X)(\varphi_s x)\,ds\right).
+\]
+Indeed differentiate the defining average along the flow. Its absolute
+value on $K_*$ is at most $3C/T$ by the winding bound since $U$
+vanishes on this invariant set. Choose $T$ large enough, then take
+a neighborhood where $\xi(X)\ge-\lambda/4$ simultaneously for the
+finite family. This averaging supplies the lower bound on the
+longitudinal component needed for a reversible metric.
+
+For a large common $M$ use
+\[
+   g_*=(\lambda^2+M W_T)
+             \big(dt^2+M|dx-Vdt|^2\big),
+\]
+now with $x$ again spatial. On $K_*$ this has $|X|_{g_*}=\lambda$.
+The squared dual norm of $a+df_a=\theta_a\,dt+\xi$ is
+\[
+  \frac{b_a^2+M^{-1}|\xi_x|^2}{\lambda^2+M W_T},
+                  \qquad b_a=\theta_a+\xi(X).
+\]
+If $b_a\le\lambda/2$, then $|b_a|\le\lambda/2$ and it suffices to
+use the uniform essential bound on $\xi$. Otherwise
+\[
+  \lambda^2-b_a^2
+     \ge(\lambda+b_a)(c_T|\xi|^2-C W_T)
+     \ge \lambda c_T|\xi|^2-C' W_T
+\]
+by \eqref{eq:average} and boundedness. Both cases give the claim for
+large $M$. Finally undo any initial sign change, negating the
+corresponding $f_a$.
+\end{proof}
+
+\begin{proof}[Construction for Theorem~\ref{thm:ball} in the range $N\ge8$, $N\ge 2r(h)+4$]
+List one $h_i$ from each opposite vertex pair. For each pair choose
+its sign and permute the coordinates so its last component is positive.
+In these local choices write
+\[
+              h_i=(v_i,1)/\lambda_i,\qquad \lambda_i>0 .
+\]
+Then $p(v_i)=r(h_i)-1$. Apply Theorem~\ref{thm:wind} separately
+to each $v_i$ in dimension $d=N-1$, using
+$p=\max\{1,r(h_i)-1\}$. The assumed dimension inequality suffices.
+All objects are transported back to the original coordinates.
+
+We can make the orbit closures $K_i$ pairwise disjoint. First take
+the finite families of reference arcs in Lemma~\ref{lem:susp}.
+For any two families the set of translations causing intersection
+is a finite union of images of two-dimensional rectangles under
+smooth difference maps. It has measure zero in $\T^N$. Choose
+translations successively and take disjoint neighborhoods of the
+resulting compact families. Now realize each individual flow at
+a sufficiently small width. This uses separate global fields for
+the separate applications of Lemma~\ref{lem:forms}.
+
+Let $\cF$ be the vertices of the polar $B^\circ$. Thus the gauge
+of $B$ is $\max_{a\in\cF} a(\,\cdot\,)$, and
+$|a(v_i,1)|\le\lambda_i$ in the coordinates for $h_i$.
+Use Lemma~\ref{lem:forms} near each $K_i$. Choose disjoint open
+neighborhoods inside the regions of its conclusion. For each $a$
+combine the finitely many local functions by smooth cutoffs supported
+in these neighborhoods, obtaining a Lipschitz $f_a$ which agrees
+with the local function on a smaller neighborhood of every $K_i$.
+A sufficiently large constant multiple of the Euclidean metric
+dominates all $(a+df_a)^2$ almost everywhere. Blend this large
+metric with each local metric by a smooth cutoff supported where the
+local function still agrees, equal to one on a neighborhood of $K_i$.
+The inequality of quadratic forms is convex in the metric, so
+the resulting smooth $g$ satisfies
+\[
+                    g\ge (a+df_a)\otimes(a+df_a)
+                         \quad\text{a.e. for every }a\in\cF .
+\]
+Consequently $a(\Delta x)+\Delta f_a\le\operatorname{length}_g$
+on every path. To justify this even on the exceptional sets, convolve
+the periodic $f_a$ with a smooth approximate identity. Uniform
+continuity and ellipticity of $g$ bound the smoothed dual norms by
+$1+o(1)$ everywhere. Integrate and pass to the limit.
+
+Dividing along large displacements shows $F_g\ge\max_{a\in\cF}a$.
+On the other hand, each designated orbit has length $\lambda_i T$
+on an interval of duration $T$ and displacement
+$T(v_i,1)+O(1)$ in its chosen coordinates. Thus $F_g(h_i)\le1$.
+Symmetry and convexity prove that the entire ball is $B$.
+\end{proof}
+

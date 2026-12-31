@@ -1,0 +1,85 @@
+\section{An estimate for winding}\label{sec:device}
+
+For an absolutely continuous path $\gamma=(x,t)$ on $\T^d\times\T$
+write $\Delta x,\Delta t$ for the displacements of any lift.
+Let $X=(V,1)$, fix a background Euclidean metric, and put
+\[
+  \cE(\gamma)=\int_0^T
+          \left(|\dot\gamma-X(\gamma)|^2+U(\gamma)\right)\,ds .
+\]
+In this expression $s$ is the path parameter. The coordinate $t$ can
+speed up, slow down or go backwards.
+
+\begin{thm}[Winding estimate]\label{thm:wind}
+Let $v_1,\ldots,v_M\in\R^d$ have $p(v_i)\le p$, $p\ge1$,
+$d\ge2p+5$. Set $P=\co\{v_i\}$. There exist smooth $V,U$ as in
+Theorem~\ref{thm:periodic} and a constant $C<\infty$ such that
+\begin{equation}\label{eq:wind}
+     \dist(\Delta x,(\Delta t) P)\le C(1+\cE(\gamma))
+\end{equation}
+on every path of every duration $T$. For each $v_i$ there is an
+entire integral curve of $X$ on which $U=0$ and
+$\Delta x=v_i T+O(1)$ on every interval of length $T$.
+
+For a single $v$ one can confine the closure of the designated integral
+curve to arbitrarily small neighborhoods of a finite union of smooth
+arcs parametrized by $t\in[0,1]$. The union may be chosen before
+specifying the size of the neighborhood, and translated on the torus.
+\end{thm}
+
+
+
+It is essential to use $\Delta t$ on the left. A slight uniform change
+of speed along a zero-cost trajectory changes both displacements to
+first order, at a cost of second order.
+
+\smallhead{Reduction to binary outputs}
+We work with one $v$ at a time, keeping a finite label that distinguishes
+the components. The condition $p(v)\le p$ means
+\[
+             v=n_0/D+\sum_{i=1}^p B_i x_i,\qquad
+             n_0,B_i\in\Z^d,\quad D\ge1,\quad x_i\in\R .
+\]
+This follows by taking a rational basis of the coordinates with $1$
+and clearing denominators. Fix a large integer $A$, chosen independently
+of these real numbers. Write
+\[
+    x_i=m_i+2A r_i,\qquad m_i=\lfloor x_i\rfloor-1,\qquad
+               \frac1{2A}\le r_i\le\frac1A.
+\]
+At step $j$ the output is a vector $e(j)\in\{0,1\}^p$ and a residue
+$\sigma(j)$ modulo $D$ which advances by one. Its spatial winding is
+the integer vector
+\begin{equation}\label{eq:output}
+ n(j)=n_0\ind_{\{\sigma(j)=0\}}+
+              \sum_{i=1}^p B_i(m_i+2A e_i(j)).
+\end{equation}
+We will find a uniform bound for the discrepancy between the counts
+of $e_i$ and their targets $r_i$, with a term proportional to action
+for inexact paths.
+
+\smallhead{Choice of scales}
+Use the constants
+\begin{equation}\label{eq:params}
+  q=2p+1,\quad b=10^6 A,\quad L=256,\quad D_0=100 A,\quad
+  \epsilon=\frac1{10p},\quad \gamma_0=2+\epsilon,\quad
+  \eta=\epsilon/4 .
+\end{equation}
+Choose $A$ sufficiently large, depending only on $p$. In particular
+\begin{equation}\label{eq:balance}
+            \rho=A^{-q/p},\qquad \rho b^{\gamma_0}<1 .
+\end{equation}
+Further lower bounds on $A$ are given below and are compatible with
+this choice since $q/p=2+1/p$. All constants in estimates may depend
+on the final choices. We write $C$ for finite positive constants
+which may change between occurrences.
+
+\smallhead{The variables}
+We use $q$ coordinates $z$ for digits, one real variable $y$ for a
+circle rotation, a single real auxiliary variable $w$ for testing one
+coordinate at a time, and two more variables for a sequence of
+letters. This accounts for $q+4=2p+5$ dimensions on a section.
+The variables occupy ordinary bounded boxes in a chart. The
+displacement in \eqref{eq:output} is realized by how the boxes move
+between consecutive sections. The local values of $z,y,w$ are thus
+independent of the choice of spatial winding.

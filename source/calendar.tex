@@ -1,0 +1,194 @@
+\section{Saving the clock coordinate}\label{sec:calendar}
+
+We improve all three constructions by one dimension. The independent
+circle rotation gave a particularly direct description of the
+timing. It can be replaced by a clock recorded in the letters
+themselves. The main point is to recover times modulo a polynomial
+in $n$ from only $O((\log n)^2)$ consecutive symbols. That length is
+short enough both for smoothness and for stability under errors.
+
+\begin{thm}\label{thm:save}
+The constructions of Theorems~\ref{thm:periodic}, \ref{thm:face} and
+\ref{thm:wind} hold for $p\ge1$ and $d\ge 2p+4$.
+The construction of Theorem~\ref{thm:ball} holds for $N\ge7$ and
+$2r(h)+3\le N$ at every vertex.
+\end{thm}
+
+\subsection{A clock on a finite alphabet}
+Use compatible residues modulo $2^j$ for all $j$, with addition
+of one per step. These form the compact group of dyadic integers.
+A residue modulo $2^j$ has measure $2^{-j}$ for the invariant
+probability on this group. Only the finite residues enter the estimates.
+
+\begin{lem}\label{lem:metadata}
+There is a finite alphabet of extra symbols with the following
+properties. For every initial dyadic time there is a bi-infinite
+sequence of symbols from which the current time modulo $2^m$ can
+be read starting at any position, using the next $C(1+m)^2$
+symbols including that position. The decoding rules are defined
+on all strings, and their outputs for the different moduli are
+compatible even on arbitrary strings.
+\end{lem}
+\begin{proof}
+Store the lowest 16 bits at every time. For each bit index $i\ge16$,
+counting from zero, put $j_i=1+\lceil2\log_2(i+1)\rceil<i$.
+Choose disjoint residue classes $b_i$ modulo $2^{j_i}$, successively.
+This is possible since the moduli are nondecreasing and
+$\sum_{i\ge16}2^{-j_i}<1$. One extra bit at each time stores bit
+$i$ of that time if it belongs to class $b_i$, and zero if no
+class applies.
+
+If the current residue modulo $2^i$ is known, it determines the
+first nonnegative offset $s<2^{j_i}$ to class $b_i$. Read the extra
+bit there and subtract modulo two the carry produced by adding $s$
+to the known $i$ bits. This gives bit $i$. The algorithm defines
+compatible low bits on every string by its recursion. The largest
+offset required is at most $4(m+1)^2$.
+\end{proof}
+
+\subsection{Residues for corrections and tests}
+Keep \eqref{eq:params} and the integer recurrence. For
+$k=2^j+s\ge1$, $0\le s<2^j$, put $h_j=20(j+1)$.
+A pulse in column $k$ is allowed at times
+\begin{equation}\label{eq:pulseres}
+           t\equiv 2^{h_j}(1+2s)\pmod{2^{h_j+1+j}} .
+\end{equation}
+These classes are disjoint, by the valuation and then the next $j$
+bits. Their periods are bounded by $C k^{21}$. Every time belonging
+to a pulse of index at least $k$ is divisible by
+$2^{20(\lfloor\log_2 k\rfloor+1)}\ge k^{20}$. Thus the union of
+these pulses has at most one hit in every window of length less
+than $k^{20}$. The allowed correction is the entire second vector
+at a pulse, zero otherwise. The count construction in
+Lemma~\ref{lem:exists} applies with these periodic opportunities.
+
+Use test periods $P_n=2^{\lceil6\log_2 n\rceil}$, between $n^6$
+and $2n^6$, starting at sufficiently large $n_0$. An order-$n$
+test occupies $L_n$ successive residues modulo $P_n$.
+Choose its starting residue uniformly when scheduling it.
+The sum of occupied proportions is bounded by
+$\sum_{n\ge n_0} L_n/P_n<\eta/1000$ for large $n_0$.
+The same first-and-last exclusion and expected occupancy estimate
+as in Lemma~\ref{lem:schedule} permit the indicated insertions.
+Also exclude every start whose interval covers zero modulo $P_n$,
+at cost $L_n/P_n$. Every pulse with index $k\ge n-1$ is zero
+modulo $P_n$ by \eqref{eq:pulseres} for large $n$. Thus the required
+exclusion holds. The periods divide all later periods, so overlaps
+have the same nesting and the slots can inherit the earlier types.
+A positive measure of times is free. Recurrence gives a two-sided
+schedule as before. In particular the construction with exact
+letters, including the independent clock symbols of
+Lemma~\ref{lem:metadata}, works without $y$.
+
+
+\subsection{Smooth functions of short blocks}
+Number the enlarged finite alphabet again as in
+Section~\ref{sec:smooth}. Retain $u,v'$ and their updates. If
+$\cW=(\ell_0,\ldots,\ell_{R-1})$ is a word, its interval in $u$ is
+\[
+           \sum_{j=0}^{R-1} d_{\ell_j}H^{-j-1}+[0,H^{-R}].
+\]
+Intervals of length $H^{-R}$ have gaps at least $2H^{-R}$, by the
+digit spacing and $H=4J+4$. A bounded scalar or vector function of
+the word therefore has a smooth extension in the chart, constant on
+the interval and its $H^{-R}/4$ neighborhood, obtained with disjoint
+cutoffs in the $H^{-R}/2$ neighborhoods. For a function bounded by $B$
+the order-$a$ derivative has bound $C_a B H^{aR}$, regardless of the
+number of words. Nonnegative functions can keep their sign.
+
+The contribution to \eqref{eq:move} from the second vector in column
+$k\ge1$ is a function of $R_k=O((1+\log(k+1))^2)$ letters, by
+\eqref{eq:pulseres} and Lemma~\ref{lem:metadata}. Extend it in this
+way. The resulting series of translations in $z$ is smooth, since
+\[
+                  \sum_{k\ge1} b^{-k} H^{aR_k}<\infty
+                      \qquad(a\ge0).
+\]
+In Lemma~\ref{lem:susp} the shear in $z$ now depends on the original
+$u$. Recover it from the image $u^+$ by $(u^++d_\ell)/H$ on each
+target strip distinguished by $v'$. The extension, windings and
+localization are unchanged.
+
+For $n\ge n_0$ choose nondecreasing integers $m_n=O(1+\log(n+1))$
+so that $2^{m_n}$ is divisible by $P_n$ and by every pulse period for
+$k\le4n$. Penalize either of the following failures by a single cost
+$2^{-n}$ at that input.
+\begin{enumerate}
+\item The times decoded modulo $2^{m_n}$ at the input and at the
+next step fail to differ by one in the forward direction.
+\item The letter violates a prescribed order-$n$ type at the
+decoded time modulo $P_n$.
+\end{enumerate}
+Extend these costs by the same rule, using the current word and
+including the letters needed to decode from the next position.
+Their sum is smooth, since the word lengths are again
+$O((1+\log(n+1))^2)$. In the definition of $W$ replace both the
+phase bumps and \eqref{eq:bumpprice} by these costs. Retain the
+compact strip and coarse constraints, omitting $y$. Exact orbits
+pay zero.
+
+\subsection{Stability of the decoded clock}
+We give details for imperfect paths. They matter because independent
+decoding at adjacent times alone would supply no time ordering.
+Use the sampled input estimates \eqref{eq:sampling}. For a block
+of $R$ actual letters, iterating the inverse relation for $u$
+puts its first input in the indicated word interval up to an error
+\[
+  \sum_{j=0}^{R-1} C_*\sqrt{a_{h+j}}\,H^{-j-1}.
+\]
+Here the final $u$ is in $[0,1]$ since all sampled states lie in
+small neighborhoods of strips strictly inside $(0,1)$. Choose an
+increasing bound $S_n=O((1+\log(n+1))^2)$ on all lengths needed
+by the penalties through stage $n$ and pulses through $4n$. Use windows
+\[
+                H_n=P_n+L_n+S_n+3 .
+\]
+They can be taken increasing and are $O(n^6)$.
+
+If such a window has total price at most $b^{-\gamma_0 n}$, the
+above error is $O(b^{-\gamma_0 n/2})<H^{-S_n}/4$ for large $n$.
+Except for the last $S_n+1$ slots, the extensions are therefore
+evaluated on the plateaus for the actual words. The price bound
+forces correct time increments modulo $2^{m_n}$ and all types
+through stage $n$. By compatibility the same is true for every
+smaller required modulus. An order-$n$ test is seen in full, and
+its inserted tests have the exact exclusions at their respective
+orders.
+
+On this part of the window the contribution from columns $k\le4n$
+is precisely the integer update. Ignore all higher columns in the
+replay, adding error at most $C b^{-4n}$ per step. Thus in
+Lemma~\ref{lem:read} replace $\Delta_n$ by
+\[
+    C\left(\sqrt{H_n}\,b^{-\gamma_0 n/2}+H_n b^{-4n}\right).
+\]
+The amplified bound still tends to zero. The same replacement at
+order $n+q$ is uniform for all smaller orders in
+Lemma~\ref{lem:recover}. All the required blocks fit before the
+unused terminal slots of that larger window, since $P_j+L_j$ is
+nondecreasing. To obtain the one-pulse bound in that proof, use
+$H_{k+q}<k^{20}$ for large $k$ and divisibility in
+\eqref{eq:pulseres}. Increase the fixed $k_0$ accordingly. Ignoring
+the tail above $4(n+q)$ adds $o(1)$ even after multiplication by
+$b^n$ and summing over the window. Thus the exact digit change holds
+with the truncated correction at the step in question. Identity
+\eqref{eq:weight} holds for any finite set of corrections, so the
+same discrepancy bound and summation follow. More explicitly, on a
+successful window at order $n+q$ use the corrections through column
+$4(n+q)$, retaining their effects also in the next column. They obey
+\eqref{eq:change} and agree with the decoded digit increments below
+column $n$. The omitted contributions to the sum defining $\Phi_i$
+are bounded by $C\rho^n$ uniformly in this truncation. Thus the
+one-step error $E_h$ of Proposition~\ref{prop:run}, defined independently
+of the truncation, is at most $C\rho^n$. No consistency between
+truncations of different windows is needed. This proves
+Theorem~\ref{thm:wind} without $y$, and the geometric arguments
+give Theorem~\ref{thm:save}. \hfill$\square$
+
+The dimension estimates leave three possible dimensions between
+the obstruction and the construction. In the periodic problem the
+unresolved range for a given $p>0$ is $2p+1$ through $2p+3$.
+For a stable norm corner of rational rank $r>1$ it is $2r$ through
+$2r+2$. A different question is whether at a prescribed completely
+irrational direction one can reduce the three directions in
+Corollary~\ref{cor:directions} to two.

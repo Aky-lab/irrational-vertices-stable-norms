@@ -1,0 +1,144 @@
+\section{An integer recurrence for arbitrary rotations}\label{sec:digits}
+
+\subsection{Weights and frequencies}
+Fix one of the $p$ outputs, suppress its index, and set $s_0=r$.
+Recursively choose
+\begin{equation}\label{eq:recur}
+ a_j=\lfloor 2/s_j-1/2\rfloor,\quad
+ t_j=2/s_j-a_j,\quad c_j=\lceil A t_j\rceil,\quad
+ s_{j+1}=t_j/c_j .
+\end{equation}
+Then $1/2\le t_j<3/2$, and $1/(2A)\le s_j\le1/A$ for all $j$
+if $A\ge2$. The positive integers $a_j,c_j$ are at most $4A,2A$
+respectively. Define
+\[
+  \lambda_0=1,\quad \lambda_{j+1}=s_j\lambda_j,\qquad
+  \mu_0=r/2,\quad \mu_{j+1}=-t_j\mu_j/2 .
+\]
+Thus $\lambda_j\le A^{-j}$ and
+$|\mu_j|\le(3/4)^j/(2A)$. The identities we will need are
+\begin{align}
+ 2\lambda_j-a_j\lambda_{j+1}-c_j\lambda_{j+2}&=0,\label{eq:weight}\\
+ -r+2\mu_0=0,\qquad 1+2\mu_1-a_0\mu_0&=0,\notag\\
+ 2\mu_{j+2}-a_{j+1}\mu_{j+1}-c_j\mu_j&=0.\label{eq:freq}
+\end{align}
+For the last identity use $a_{j+1}+t_{j+1}=2/s_{j+1}$ and
+$t_j=c_j s_{j+1}$. The factor $2$ in \eqref{eq:recur} ensures that
+the required frequencies decrease even when $2/s_j$ is extremely
+close to an integer.
+
+At a step let $f_j\in\{-1,0,1\}$ be finitely supported signed
+corrections, chosen below. For an output $e\in\{0,1\}$ the changes
+of the integer digits at levels $j\ge0$ are
+\begin{equation}\label{eq:change}
+     d_j=-e\ind_{\{j=0\}}+\ind_{\{j=1\}}
+                   +2f_j-a_{j-1}f_{j-1}-c_{j-2}f_{j-2},
+\end{equation}
+omitting terms with negative indices. In particular $|d_j|\le10A$.
+Two properties are immediate.
+\begin{enumerate}
+\item Every choice has $\sum_j\lambda_j d_j=r-e$, by
+\eqref{eq:weight}. This identity will apply even to adversarial choices.
+\item If, on every integer interval of length $m$, the count of $e$
+differs from $mr$ by at most one, and each signed count of $f_j$
+differs from $m\mu_j$ by at most three, then each sum of $d_j$ on
+the interval has absolute value at most $D_0$. Indeed the terms
+proportional to $m$ cancel by \eqref{eq:freq}.
+\end{enumerate}
+
+\subsection{Storing the digits}
+Restore the output index $1\le i\le p$ in these definitions.
+Arrange all positions $(i,j)$ in $q$ coordinates by writing
+\begin{equation}\label{eq:layout}
+         pj+i-1=qk+l,\qquad 0\le l<q,\quad k\ge0.
+\end{equation}
+Call $k$ the column and $l$ the coordinate. Denote the change
+$d_{i,j}$ also by $d[k,l]$ in this ordering. One step acts by
+\begin{equation}\label{eq:move}
+             z_l'=z_l+ L\sum_{k\ge0}d[k,l]\,b^{-k-1} .
+\end{equation}
+For an exact orbit with bounded digit sums we can keep all $z_l$ in
+\[
+  K=\left\{ L\sum_{k\ge0} m_k b^{-k-1}:
+             m_k\in\Z,\ |m_k|\le D_0\right\}
+    \subset[-1/20,1/20].
+\]
+Indeed use the signed sums of each digit from a fixed origin of time.
+The total allowance is $LD_0/(b-1)<1/20$. One correction $f_{i,j}$
+changes three positions separated by $p$ in \eqref{eq:layout}.
+It affects only its own column and possibly the next, since $2p<q$.
+The two constant terms of \eqref{eq:change} are in column zero.
+
+\subsection{Opportunities for corrections}\label{sec:pulses}
+Let $\theta=y\bmod1$ turn by $\alpha=(\sqrt5-1)/2$ each step.
+The update of $y$ is $y'=y+\alpha-e_*$, with $e_*\in\{0,1\}$.
+For an exact orbit choose $e_*$ to keep $y\in[0,1)$. Write
+$R\theta=\theta+\alpha$. We will use the estimates
+\begin{equation}\label{eq:rotation}
+ \|m\alpha\|_{\T}\ge1/(4m)\quad(m\ge1),\qquad
+ \text{every arc of radius }\delta\text{ is hit within }C\delta^{-2}
+ \text{ steps}.
+\end{equation}
+For the first, the product of $m\alpha-n$ and its algebraic conjugate
+is a nonzero integer, and the conjugate is bounded by $4m$ for nearest
+$n$. For the second, by pigeonholing with $Q=\lceil4/\delta\rceil$
+choose $1\le m\le Q$ with $1/(4Q)\le\|m\alpha\|_\T\le1/Q$.
+At most $4Q+1$ successive moves by this increment cover a turn with
+gaps at most $1/Q$.
+
+Column zero can use any signed corrections at every step. For each
+$k\ge1$ put
+\[
+    \tau_k=1/(8k^{20}),\qquad \delta'_k=10^{-5}k^{-21}.
+\]
+The open arcs $I_k$ with centers $\tau_k$ and radii $\delta'_k$
+have disjoint closures. Indeed $(k/(k+1))^{20}\le k/(k+1)$ gives
+\[
+  \tau_k-\tau_{k+1}\ge\frac{1}{8k^{20}(k+1)}
+           \ge\frac{1}{16k^{21}}>\delta'_k+\delta'_{k+1}.
+\]
+Take a fixed smooth bump supported in $(-1,1)$,
+equal to one on $[-1/2,1/2]$, with values in $[0,1]$. Translate and
+rescale to obtain $\psi_k$ on $I_k$.
+
+A letter offers two vectors in $\{-1,0,1\}^q$. One gives all
+corrections in column zero. The other gives the corrections in
+column $k$ multiplied by $\psi_k(\theta)$ for every $k\ge1$.
+At most one of these columns acts at any step. Apply
+\eqref{eq:change} and \eqref{eq:move} linearly to these data.
+For each fixed letter the translation of $z$ is smooth in $\theta$.
+Indeed the $k$th nonconstant term has derivatives of order $a$
+bounded by $C_a b^{-k} k^{21a}$, a summable sequence.
+If the second vector is nonzero, assign the letter the extra cost
+\begin{equation}\label{eq:bumpprice}
+             B(\theta)=\sum_{k\ge1} b^{-k}\psi_k(\theta)
+                                                  (1-\psi_k(\theta)).
+\end{equation}
+Otherwise assign cost zero. This too is smooth. Replacing the multipliers
+by $\ind_{\{\psi_k\ge1/2\}}$ changes the translation by at most a
+constant times the assigned cost. We call this the integer update.
+
+\begin{lem}\label{lem:exists}
+At any initial phase one can choose two-sided letters with zero extra
+cost, with the required bounded counts in part 2 above, and with
+$z_l\in K$ for all times.
+\end{lem}
+\begin{proof}
+Choose $e_i(n)=\lfloor(n+1)r_i\rfloor-\lfloor n r_i\rfloor$.
+In column zero use the same floor differences with $\mu_{i,j}$
+in place of $r_i$. For a position in column $k\ge1$, use the times
+when $\theta$ is in the concentric half of $I_k$.
+The gaps between them are at most $G_k=C k^{42}$ by
+\eqref{eq:rotation}. We choose $A$ so large that
+$G_k|\mu_{i,j}|\le1$ at every such position. This is possible
+simultaneously since $j\ge\lfloor qk/p\rfloor$ and the bound on
+$|\mu_{i,j}|$ decays geometrically in $j$, with prefactor $1/(2A)$.
+
+At a visit $n$, with preceding visit $n'$, use the correction
+$\lfloor n\mu_{i,j}\rfloor-\lfloor n'\mu_{i,j}\rfloor$. This
+is $-1,0$ or $1$. Set the second vector to zero away from the visits.
+The arcs are disjoint, so the choices are simultaneous. On an integer
+interval the sum telescopes with each endpoint displaced by at most
+$G_k$, and rounding contributes at most one. The error is at most
+three. The bounded sums give the claimed $z_l$ by \eqref{eq:move}.
+\end{proof}

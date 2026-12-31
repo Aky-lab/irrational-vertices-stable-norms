@@ -1,0 +1,87 @@
+\section{Tests at every resolution}\label{sec:schedule}
+
+\subsection{The words}
+Each letter, independently of its output and correction choices, specifies
+one of finitely many operations on $w$. The basic word of order $n$ on
+coordinate $l$ has the following $4n+4$ slots, in order.
+\[
+\begin{array}{cll}
+\text{number}&\text{operation}&\text{type}\\[2pt]
+ n+1 & w\mapsto w/b & C\\
+ 1 & w\mapsto w+z_l & A_l\\
+ n & w\mapsto bw-Lm & D\\
+ n & w\mapsto (w+Lm)/b & R'\\
+ 1 & w\mapsto w-z_l & S_l\\
+ n+1 & w\mapsto bw & E
+\end{array}
+\]
+A digit $m$ in a $D$ or $R'$ slot can be any integer in $[-D_0,D_0]$.
+The type fixes the operation but leaves that digit free. There is also
+an idle type $I$ leaving $w$ unchanged. Each operation uses the input
+value of $z$ at its own step. All the other variables continue to update
+at every slot.
+
+Set
+\[
+  L_n=4n+4+\lfloor\eta n\rfloor,\qquad
+  \delta_n=10^{-9}n^{-6},\qquad l(n)=n\bmod q .
+\]
+For a sufficiently large $n_0$ we schedule a test of coordinate $l(n)$
+for every $n\ge n_0$. An order-$n$ test is the basic word with idle
+slots and complete earlier tests inserted, having total length $L_n$.
+An inserted test keeps its own coordinate and all its own insertions.
+
+\begin{lem}[Scheduling]\label{lem:schedule}
+There are open arcs $J_n$ of radius $\delta_n$ with the following
+properties.
+\begin{enumerate}
+\item The $L_n$ translates $R^jJ_n$, $0\le j<L_n$, have disjoint
+closures within each stage. They carry the types of an order-$n$
+test. Prescriptions agree on all overlaps, and every new slot is
+entirely in or entirely outside each older slot.
+\item No order-$n$ slot meets any $I_k$ with $k\ge n-1$. Each inserted
+test has this exclusion at its own order as well.
+\item The complement of all slots has positive measure. Any orbit
+visiting that complement unboundedly in both time directions breaks
+into free times and complete finite maximal tests.
+\item There is an increasing sequence $H_n=O(n^{12})$ such that
+any $H_n$ successive rotation steps include a start in the concentric
+quarter of $J_n$, the ensuing $L_n$ slots, and a further step.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Choose $n_0$ so large that $L_n\le5n$, $\lfloor\eta n\rfloor\ge\eta n/2$
+and the sum $\sum_{n\ge n_0}2L_n\delta_n$ is less than $\eta/1000$.
+Within a stage, disjointness follows from \eqref{eq:rotation}. Choose
+the center at each stage using normalized length on the circle.
+Exclude centers if either extreme slot center is in an old slot,
+at cost at most $2\eta/1000$. The expected number of occupied centers
+is at most $L_n\eta/1000$. Thus the set with more than
+$\lfloor\eta n\rfloor$ occupied centers has measure at most $1/100$.
+
+Exclude centers that put any slot center within $3\delta_n$ of any
+old endpoint or within $4\delta_n$ of zero. The excluded lengths sum to
+at most
+\[
+   12\delta_n L_n\sum_{n_0\le j<n} L_j+8\delta_n L_n=o(1).
+\]
+Increase $n_0$ if necessary. A center remains. Each new slot now has
+constant membership in all older arcs, and its distance from zero
+exceeds $2\delta_n$. The union of the $I_k$ for $k\ge n-1$ is within
+$O(n^{-20})$ of zero. This proves the exclusion.
+
+In orbit time an earlier test meeting this new block must lie entirely
+inside it, as otherwise it covers an extreme slot. Inductively every
+overlap of occurrences is nested. Thus the occupied slots are the union
+of complete earlier tests. Copy their types and assign the basic word
+in order to the first $4n+4$ vacant slots. Fill the remaining slots by
+$I$. Each new slot has its own prescription, including those copied.
+Any occupied time belongs to an occurrence, since slots are translates
+of starting arcs. Between two free times the possible orders are bounded
+by the length of the gap. This proves the decomposition. Finally apply
+\eqref{eq:rotation} with $\delta_n/4$ and add $L_n+1$ steps.
+\end{proof}
+
+A slot inherited from an earlier test receives the full weight of
+the new prescription. We will use this to avoid estimates involving
+the distance to the boundary of an older slot.

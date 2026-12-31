@@ -1,0 +1,148 @@
+\section{The dimension obstruction}\label{sec:lower}
+
+We sharpen the dimension count of \cite[Theorems 3 and 5]{Massart}
+at the borderline on tori. We include the arguments to make precise
+which notion of irrationality enters each count.
+
+\begin{lem}\label{lem:flat}
+Let $E\subset\R^a$ be compact and suppose $f:E\to\R^b$ satisfies
+$|f(x)-f(y)|\le C|x-y|^2$. If $a\le2b$ and $b>0$, then
+$f(E)$ has zero $b$-dimensional Lebesgue measure.
+\end{lem}
+\begin{proof}
+A cover by cubes of side $\delta$ gives the result if $a<2b$. At
+equality the image of any null subset is null by the same estimate
+with variable cube sizes. At a density point $x$ of $E$, every point of
+$B(x,r)$ is within $o(r)$ of $E$, uniformly as $r\to0$, since otherwise
+there would be a missing ball of comparable radius in $B(x,2r)$.
+Divide a segment from $x$ to $y\in E\cap B(x,r)$ into $j$ equal parts
+and replace the division points by nearest points of $E$. The oscillation
+from $x$ to $y$ is at most $Cj(r/j+o(r))^2$. First let $r\to0$, then
+$j\to\infty$. The image diameter on $E\cap B(x,r)$ is $o(r^2)$.
+For fixed $\eta>0$, take a Vitali family of balls there with image
+diameter at most $\eta r^2$. A disjoint subfamily covers the density
+points up to a null set. The sum of the $b$-powers of the image
+diameters is bounded by $C_E\eta^b$ since $2b=a$. Send $\eta$ to zero.
+\end{proof}
+
+\subsection{Periodic action}
+Let $v$ be a vertex, choose $d+1$ affinely independent subgradients
+$c_0,\ldots,c_d$, and put $a_i=c_i\cdot v-\beta(v)$. We use bounded Borel periodic functions $u_i$, spatially Lipschitz and dominated by
+$L_i=L-c_i\cdot\dot x+a_i$. Thus along every arc with the time
+variable advancing at unit speed,
+\[
+       u_i(x(b),b)-u_i(x(a),a)\le\int_a^b L_i\,dt .
+\]
+This is the usual critical domination property \cite{Bernard,Massart}.
+Here is also a direct way to obtain the version we need. Each closed
+arc of integral duration has nonnegative $L_i$-action. Otherwise a
+minimizer among loops of that duration and starting phase gives a
+periodic Euler--Lagrange orbit of negative average $L_i$, contrary to
+the subgradient inequality. We use the classical Tonelli existence
+and regularity theorem for the loop, with free base point. The endpoint
+momenta agree by first variation. Closing an arbitrary arc with a
+bounded-speed path of duration between one and two gives a lower
+bound independent of duration for its action. Take the infimum of
+$L_i$-actions over paths ending at the specified space-time point,
+of arbitrary duration at least one, with free initial point and phase.
+This gives bounded dominated functions by concatenation. For measurability it suffices to take piecewise smooth paths.
+Translating any fixed such competitor in space and time gives a
+continuous upper comparison with equality for that competitor, hence
+the infimum is upper semicontinuous. To change the spatial endpoint,
+replace the last unit by a minimizing segment between its endpoints.
+These minimizers have uniformly bounded actions by comparison with
+straight motion, hence bounded velocities somewhere by superlinearity
+and everywhere by completeness and compactness over a unit interval.
+Changing the last endpoint by $z$ with a linear variation costs
+$O(|z|)$ uniformly. This gives the spatial Lipschitz estimate. This is the version used below.
+
+
+Take a minimizing invariant probability at rotation $v$. The
+domination inequalities over a unit of time are equalities almost
+everywhere, since their nonnegative differences integrate to zero.
+Choose an orbit with equality on every integer translate of this unit
+interval simultaneously for all $i$. Denote its positions at the
+sampling phase $\tau$ by $x_n$, $n\in\Z$. The velocities are uniformly
+bounded by the preceding compactness argument, now using equality
+and boundedness of the functions.
+
+At each $x_n$ vary the endpoint of the incoming unit arc and the
+start of the outgoing one by $z$ in a local chart. Taylor expansion
+of their actions, domination, and the first variation formula give
+\begin{equation}\label{eq:taylor}
+ u_i(x_n+z,\tau)-u_i(x_n,\tau)
+    = (L_{\dot x}(x_n,\dot x_n,\tau)-c_i)\cdot z+O(|z|^2)
+\end{equation}
+uniformly. The endpoint variations are linear in time on the unit
+arcs, so the uniform remainder follows directly from the second
+derivative bound on a compact set.
+
+Write $C$ for the matrix of rows $c_i-c_0$, $1\le i\le d$.
+On $\T^d$ form the map
+\[
+  G(x)=x+C^{-1}\big(u_i(x,\tau)-u_0(x,\tau)\big)_{i=1}^d\pmod{\Z^d}.
+\]
+It is quadratically continuous on the closure of the sampled positions
+by \eqref{eq:taylor}. Subtracting calibration equalities gives
+$G(x_n)=G(x_0)+nv$ on the torus. Choose $p(v)$ coordinates whose entries
+of $v$ are rationally independent with $1$. Projection of this image
+closure to the chosen coordinates is the entire $p(v)$-torus by the
+torus rotation theorem. Lemma~\ref{lem:flat} in local charts therefore
+forces $d>2p(v)$ when $p(v)>0$.
+
+\subsection{The stable norm}
+We recall two elementary facts about $F=F_g$. The distance from $x$
+to $x+z$ differs from $d_g(0,z)$ by a uniformly bounded amount, by
+translation by an integer vector. Almost subadditivity now gives the
+defining limit, and uniform comparison with Euclidean length gives
+a norm, with convergence uniform for $h$ in compact sets. For any
+covector $a$ dominated by $F$, integer loops have length at least $a$
+of their displacement, by repeating them. Thus there is a periodic
+Lipschitz function $u_a$ with
+\[
+       a\cdot\Delta x+u_a(x_{\rm end})-u_a(x_{\rm start})
+                         \le \operatorname{length}_g(x)
+\]
+for every path. Indeed take the infimum of length minus $a\cdot\Delta x$
+from a fixed point with arbitrary lift of the endpoint. Closing by a
+short arc bounds the infimum below, and short connecting arcs give
+Lipschitz continuity.
+
+Normalize $F(h)=1$ at a corner. Choose $N$ linearly independent
+supporting covectors $a_i$, so $a_i\cdot h=1$. Let $A$ have these rows.
+There is an entire unit-speed geodesic on which all the inequalities
+are equalities on every subarc. For clarity, join $0$ to $Th$ by
+minimizing geodesics of lengths $T+o(T)$. The sum of the $N$ defects
+over each path is $o(T)$, with nonnegative additive defects on all
+subarcs. For each integer $j$ take $T$ sufficiently large and split
+into arcs of length $2j$ and a remainder. Some such arc has defect
+less than $1/j$. A convergent subsequence of centered unit tangents
+on the torus gives the asserted geodesic $\gamma$.
+
+The map $G(x)=x+A^{-1}(u_{a_i}(x))_i$ modulo the lattice satisfies
+$G(\gamma(t))=G(\gamma(0))+th$. First variation on the two adjacent
+unit arcs as in \eqref{eq:taylor} gives, in local lifts,
+\[
+   G(x+z)-G(x)= h\,g_x(\dot\gamma,z)+O(|z|^2),
+   \qquad x=\gamma(t).
+\]
+Here one varies length on regular unit-speed arcs, with the varied
+speeds bounded away from zero. Let $K$ be the closure of the tangents
+of $\gamma$ in the unit tangent bundle. Pass to limits for tangents
+in $K$. At the same base point the limiting tangent is unique, by
+the expansion and $h\ne0$. All these limiting geodesics remain
+calibrated. The tangent depends continuously on the base in this set.
+
+Project the target of $G$ to $r=r(h)$ coordinates with independent
+entries of $h$. Its image on the base of $K$ covers $\T^r$.
+Cover $K$ by finitely many local neighborhoods where the corresponding
+geodesics cross a small fixed smooth transversal in the base, of
+dimension $N-1$, in bounded small positive or negative time. This
+uses continuous dependence and nonzero speed. Work on small closed
+disks of these transversals, with compact sets of crossings, and
+take local lifts of $G$. On projecting the $r$ coordinates further
+perpendicularly to the projected $h$, the crossing maps have quadratic
+oscillation by the expansion. If $N-1\le 2(r-1)$ and $r>1$,
+Lemma~\ref{lem:flat} gives null images in $\R^{r-1}$. Sweeping them
+along the projected $h$ gives a null subset of $\R^r$, even allowing
+all integer translates. This contradicts coverage. Hence $N\ge2r$.

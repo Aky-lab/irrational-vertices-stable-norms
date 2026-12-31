@@ -1,0 +1,50 @@
+\section{Action and a prescribed face}\label{sec:periodic}
+
+\begin{proof}[Construction for Theorem~\ref{thm:periodic} for $d\ge2p+5$]
+Use $V,U$ from Theorem~\ref{thm:wind} for the vertices of $P$.
+The Lagrangian of Theorem~\ref{thm:periodic} has identity velocity
+Hessian. Its equations for the momentum $\pi=\dot x-V$ are
+\[
+       \dot x=\pi+V,\qquad
+       \dot\pi=-(D_xV)^\top\pi+D_x U .
+\]
+They are complete by the linear growth bound. A zero-cost trajectory
+is an Euler--Lagrange trajectory since $\pi=0$ and $D_xU=0$ there.
+Time averages on each designated orbit have invariant probability
+limits on the compact zero-cost graph, with rotation the given vertex.
+Convex combinations prove $\beta|_P=0$.
+
+For an invariant probability of finite action and rotation $w$,
+apply \eqref{eq:wind} to its trajectories on $[0,T]$. Here $\Delta t=T$
+and $\cE\le2\int_0^T L\,ds$. Integrating, using convexity of distance
+to $TP$ and invariance, gives
+\[
+             T\dist(w,P)\le C\left(1+2T\int L\,d\mu\right).
+\]
+Divide by $T$ and let $T\to\infty$. This proves \eqref{eq:beta}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:face} for $d\ge2p+5$]
+Use the same data and set
+\[
+      g((\xi,a),(\xi,a))=|\xi-aV|^2+(1+U)a^2.
+\]
+There is a constant $c>0$ such that
+\[
+  \tfrac12g((\xi,a),(\xi,a))-a+\tfrac12
+   =\tfrac12\big(|\xi-aV|^2+(a-1)^2+Ua^2\big)
+   \ge c\big(|\xi-V|^2+(a-1)^2+U\big).
+\]
+For the last term use $Ua^2\ge U/4$ if $|a|\ge1/2$ and boundedness
+of $U$ otherwise. On paths parametrized by arc length this gives
+\[
+       \dist(\Delta x,(\Delta t)P)
+               \le C\big(1+\operatorname{length}_g-\Delta t\big).
+\]
+Take minimizing paths of displacement $(Rx,Rt)$ and divide by $R$
+as $R\to\infty$. This proves the lower bound. On the exact orbits
+the speed is one and their displacement is $(Tv_i,T)+O(1)$ in
+time $T$. Bounded endpoint errors and a change of initial point
+have bounded cost by periodicity. Hence $F_g(v_i,1)\le1$ at every
+vertex. Convexity completes the proof.
+\end{proof}

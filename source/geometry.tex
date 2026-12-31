@@ -1,0 +1,72 @@
+\section{Consequences in prescribed directions}\label{sec:geometry}
+
+\begin{cor}\label{cor:directions}
+Take $d\ge6$, $p=\lfloor(d-4)/2\rfloor$ and
+\[
+                 m=\left\lceil\frac{d+1}{p+1}\right\rceil .
+\]
+For every $v\in\R^d$ there is an $L$ as in
+Theorem~\ref{thm:periodic} with $\dim D_\beta(v)=m-1$.
+For every $0\ne h\in\R^{d+1}$ there is a smooth Riemannian metric
+with $\dim D_{F_g}(h)=m$. In particular $m\le4$, with $m=3$ for
+$d=8$ and all $d\ge10$.
+\end{cor}
+
+\begin{proof}
+We first put $v$ in the relative interior of a simplex with $m$ vertices
+each of irrationality at most $p$. Apply an invertible rational affine
+change of coordinates taking the first $m-1$ entries of $v$ to strictly
+positive numbers $\lambda_1,\ldots,\lambda_{m-1}$ of sum less than one.
+For instance use a sufficiently small rational scaling followed by a
+rational translation. Set $\lambda_m=1-\sum_{i<m}\lambda_i$.
+Split the remaining $d-m+1\le mp$ coordinates into $m$ groups of
+size at most $p$. For vertex $i$ use the $i$th unit vector in the
+first $m-1$ coordinates if $i<m$, and zero there if $i=m$. In the
+$i$th group use the transformed entries divided by $\lambda_i$, and
+put zero in all other groups. The resulting vertices are affinely
+independent, have the required irrationality and give the transformed
+point with weights $\lambda_i$. Undo the rational change of coordinates.
+
+On the simplex of Theorem~\ref{thm:periodic}, $\beta$ is constant.
+At a relative interior point the lower bound in \eqref{eq:beta}
+precludes a derivative in any direction outside the translation space
+of its affine hull. Indeed the distance grows at least linearly with
+a positive coefficient in both signs of such a direction.
+
+For the norm, permute coordinates, reverse sign if necessary, and
+rescale the chosen $h$ to $(v,1)$. The norm equals $t$ on the positive
+cone over the simplex. At $(v,1)$ its two-sided derivatives exist on the
+span of that cone. The distance term in Theorem~\ref{thm:face} dominates
+the distance to this span, so gives the reverse inclusion. Permutations
+are realized by pulling back the metric. Homogeneity and symmetry
+remove the other normalizations.
+\end{proof}
+
+In dimension eight this uses a tetrahedron. Each of its four vertices
+has just one free real coordinate after a rational change. Although a
+completely irrational direction cannot itself be a corner, it can thus
+belong to the relative interior of a three-dimensional face, with a
+four-dimensional family of supporting functionals.
+
+\smallhead{How the construction works}
+The proof has two parts with different roles. Section~\ref{sec:lower}
+proves the dimension obstructions by a quadratic oscillation estimate
+on a set of minimizing orbits. The construction starts in
+Section~\ref{sec:device}. Its central estimate is
+\eqref{eq:wind}. It controls paths of arbitrary duration, including
+those that depart from an exact orbit by a very small amount at each
+of many steps. It gives Theorems~\ref{thm:periodic} and~\ref{thm:face}
+in Section~\ref{sec:periodic}. Section~\ref{sec:norm} uses it a second
+time to make simultaneous local bounds for every facet of a prescribed
+ball. That step allows different vertices to use different time axes.
+We first prove the constructions with one more dimension, using a
+circle rotation. Section~\ref{sec:calendar} proves the stated bounds
+by recording the clock in a finite alphabet.
+
+One part of the argument, the nesting of finite tests along a rotation,
+also occurs in the companion manuscript \cite{Companion}. There the
+quantity being tested is fixed under the motion. Here winding continues
+during the tests, including during a test inside another test.
+Sections~\ref{sec:digits}--\ref{sec:estimate} show how to read a changing
+quantity, undo the test, and control the error between consecutive
+readings of a digit. We give all the details needed here.

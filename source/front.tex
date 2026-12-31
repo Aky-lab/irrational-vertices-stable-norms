@@ -1,0 +1,139 @@
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries DYNAMICAL SYSTEMS \quad / \quad RIEMANNIAN GEOMETRY}
+\hfill{\footnotesize\color{muted}31 December 2026}
+\par\vspace{11pt}\noindent{\color{ink}\fontsize{22}{25}\selectfont\bfseries
+A Counterexample to Mather's\\
+Differentiability Conjecture and\\
+Irrational Corners of Stable Norms\par}
+\par\vspace{7pt}\noindent{\color{accent}\rule{\linewidth}{0.7pt}}
+\par\vspace{3pt}
+\noindent{\large\textbf{Akram Younso}}\quad{\small Project director and contact person}\\[2pt]
+{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\par\vspace{8pt}
+\noindent\textbf{Abstract.}
+We disprove the time-periodic differentiability conjecture of Mather as recorded by Massart.
+Let $p\ge1$ be the dimension of the closure of $\Z v$ in the $d$-torus.
+For $d\ge 2p+4$ we construct a smooth time-periodic Lagrangian, quadratic
+and uniformly convex in velocity, whose average action has a vertex at
+$v$. Its minimum is zero and $\beta(w)\ge c|w-v|$. Conversely, for $p>0$
+a vertex requires $d>2p$. We also prescribe a whole polytope of minimizing
+rotations, with a linear lower bound in the distance to the polytope.
+
+For smooth Riemannian metrics on $\T^N$ we realize every centrally
+symmetric polytope about the origin with interior whose vertex directions
+each lie in a rational subspace of dimension at most $(N-3)/2$.
+In particular the directions need not be rational. For every prescribed
+nonzero direction in dimension $N\ge11$, including every completely
+irrational one, a smooth metric can have a stable norm differentiable
+there along a subspace of dimension exactly three, including the radial direction.
+This answers the smoothness question of Burago, Ivanov and Kleiner.
+
+The construction controls the winding of \emph{every} path by its total
+action, with constants independent of duration. An integer recurrence
+converts the desired rotation into a sequence of increasingly rare
+corrections. Finite tests recover the relevant digits while the variables
+being tested continue to move.
+
+\section{Two differentiability questions}\label{sec:intro}
+
+For a finite convex function $f$ on $\R^d$ write
+\[
+  D_f(v)=\{z:\text{the two-sided derivative of }s\mapsto f(v+sz)
+                \text{ exists at }0\}.
+\]
+It is the annihilator of the differences of elements of $\partial f(v)$.
+Thus $\dim D_f(v)=d-\dim\operatorname{aff}\partial f(v)$. We call $v$
+a vertex if $D_f(v)=0$. For a norm at a nonzero vector the radial
+derivative always exists, so we call a point on the unit sphere a
+\emph{corner} if $D_f(v)=\R v$. Every vertex of a polyhedral norm ball
+is a corner.
+
+For $v\in\R^d$ and $0\ne h\in\R^N$ put
+\[
+ p(v)=\dim_{\mathbb Q}\spn_{\mathbb Q}\{1,v_1,\ldots,v_d\}-1,\qquad
+ r(h)=\dim_{\mathbb Q}\spn_{\mathbb Q}\{h_1,\ldots,h_N\}.
+\]
+These are the dimensions of the closures of $\Z v$ and $\R h$ in
+the respective tori. We call a direction rational if $r=1$ and
+completely irrational if $r=N$ or $p=d$, as appropriate.
+
+\smallhead{Time-periodic action}
+For a smooth complete time-periodic Tonelli Lagrangian $L$ on $\T^d$,
+with period one, write
+\[
+ \beta(v)=\min_{\mu}\left\{\int L\,d\mu:\int \dot x\,d\mu=v\right\},
+\]
+over invariant probabilities for the Euler--Lagrange flow with the time
+circle included. We use the standard coordinates $\T^d=\R^d/\Z^d$.
+Massart \cite[p.~3]{Massart} records Mather's conjecture
+$\dim D_\beta(v)\ge p(v)$ for smooth time-periodic Lagrangians.
+Massart proves $2p(v)\le d$ at a vertex and excludes equality on the
+two-torus. Our examples give a negative answer to the conjecture
+already for $p(v)=1$. Indeed, take $d=6$, $v=(\sqrt{2},0,\ldots,0)$ and
+$P=\{v\}$ in Theorem~\ref{thm:periodic}. For $z\ne0$ the right slope at $v$
+along $z$ is at least $c|z|$ and the left slope is at most $-c|z|$.
+Thus $\dim D_\beta(v)=0<1=p(v)$.
+
+\begin{thm}[Minimizing polytopes]\label{thm:periodic}
+Let $p\ge1$ and $d\ge2p+4$. Let $P\subset\R^d$ be a nonempty compact
+polytope, possibly a point, with $p(v)\le p$ for every vertex $v$.
+There are $C^\infty$ functions $V,U$ on $\T^d\times\T$, with $V$
+vector-valued and $U\ge0$, such that the Lagrangian
+\[
+                 L(x,\dot x,t)=\tfrac12|\dot x-V(x,t)|^2+U(x,t)
+\]
+has
+\begin{equation}\label{eq:beta}
+ \beta|_P=0,\qquad \beta(w)\ge c\,\dist(w,P)\quad(w\in\R^d)
+\end{equation}
+for some $c>0$. Every vertex supports a zero-action invariant measure
+of that rotation. In the converse direction, for any smooth complete
+time-periodic Tonelli Lagrangian, a vertex with $p(v)>0$ requires
+$d\ge2p(v)+1$.
+\end{thm}
+
+\smallhead{Stable norms}
+Let $g$ be a periodic smooth Riemannian metric on $\R^N$, identified
+with a metric on $\T^N$. Its stable norm is
+\[
+             F_g(h)=\lim_{T\to\infty} T^{-1}d_g(0,Th).
+\]
+Burago, Ivanov and Kleiner \cite[p.~792]{BIK} proved
+$\dim D_{F_g}(h)\ge 2$ at completely irrational directions.
+They constructed examples of finite smoothness with nondifferentiability
+at a prescribed direction from a full-measure set in sufficiently high
+dimension. Their first question asks whether one can take $g$ smooth
+of all orders. See also \cite[Section 7]{BCLQ}.
+The following two theorems use $C^\infty$ metrics throughout.
+
+\begin{thm}[An exposed face]\label{thm:face}
+Under the hypotheses of Theorem~\ref{thm:periodic}, there is a
+Riemannian metric on $\T^{d+1}$ with
+\[
+ F_g(v,1)=1\quad(v\in P),\qquad
+ F_g(x,t)\ge t+c\,\dist(x,tP)\quad(t\ge0).
+\]
+Thus the unit ball has precisely $P\times\{1\}$ as its face exposed
+by $dt$.
+\end{thm}
+
+\begin{thm}[The whole ball]\label{thm:ball}
+Let $N\ge7$ and let $B\subset\R^N$ be a compact convex polytope with
+$B=-B$ and nonempty interior. If every vertex $h$ satisfies
+$2r(h)+3\le N$, then $B$ is the stable norm ball of a smooth Riemannian
+metric on $\T^N$. Conversely, at any corner of any smooth Riemannian
+stable norm on this torus with $r(h)>1$ one has $2r(h)\le N$.
+\end{thm}
+
+For rational vertex directions the realization theorem of Babenko
+and Balacheff \cite{BB}, with a further construction by Jotz
+\cite{Jotz}, applies already in dimension three and permits a prescribed
+conformal class. Our construction allows higher rational ranks and
+chooses the metric freely. The distinction between intermediate rank
+and complete irrationality is important. For example, on $\T^8$
+one can take the cross-polytope with opposite pairs
+\[
+     \pm(e_1+\sqrt2\,e_2),\quad \pm e_2,\ \ldots,\ \pm e_8 .
+\]
+This is consistent with the nonradial differentiability theorem
+of \cite{BIK}, whose hypothesis is $r(h)=N$.

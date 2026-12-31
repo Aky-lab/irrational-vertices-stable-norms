@@ -1,0 +1,182 @@
+\section{Errors on paths of arbitrary duration}\label{sec:estimate}
+
+This section gives the discrete estimate used in
+Theorem~\ref{thm:wind}. Fix a component. Consider a finite run of
+letters with states at times $0,\ldots,m$ and prices $a_h\ge0$ at
+steps $h=0,\ldots,m-1$. Use $|\cdot|_\infty$ in the boxes.
+Fix a constant $C_*>0$ independent of the run and its length. We
+impose the following conditions.
+\begin{enumerate}
+\item All $|w|\le9/2$, $|z|_\infty\le 3$, and each step of the
+rotation on $\theta$, the integer update on $z$, and the actual
+letter operation on $w$ has error at most $C_*\sqrt{a_h}$. The
+integer update uses the rounded pulse at the actual phase, as after
+\eqref{eq:bumpprice}. The residue in \eqref{eq:output} advances exactly.
+\item A letter violating the prescribed type in the concentric
+half of any order-$n$ slot has $C_* a_h\ge 2^{-n}$.
+\item For a fixed finite $k_0$, specified below, all inputs obey
+\begin{equation}\label{eq:coarse}
+       \left\| b^{k+1} z_l/L\right\|_{\T}<1/4
+       \qquad(0\le k<k_0,\ 0\le l<q).
+\end{equation}
+\end{enumerate}
+The notation $a_h$ here denotes the price, separate from the
+recurrence coefficients in \eqref{eq:recur}.
+
+\begin{lem}[Detection at one time]\label{lem:read}
+For every sufficiently large $n$, if $H_n$ successive steps have
+total price at most $b^{-\gamma_0 n}$, then at some input in that
+window,
+\[
+                 \dist(z_{l(n)},K)\le 7 b^{-n}.
+\]
+\end{lem}
+\begin{proof}
+Over the window the phase shadows the rotation from the first input
+with error bounded by
+\[
+   \Delta_n=C_*\sqrt{H_n}\,b^{-\gamma_0 n/2}=o(b^{-n}).
+\]
+Use Lemma~\ref{lem:schedule} for this exact rotation. Each actual
+phase over the selected test is in the concentric half of the new
+slot, since $\Delta_n<\delta_n/4$. The price bound forces every type
+in the test. The actual phases are also in the older arcs for all
+inserted tests, by containment. Thus the exclusion of high columns
+holds separately at every order used by the word.
+
+Starting at the input of this test, replay exactly the integer
+translations on $z$ recorded at the actual phases. They are fixed
+vectors, so the error in $z$ stays at most $\Delta_n$. Replay the
+prescribed affine operations on $w$ with these new observations
+and the actual digit choices. Each step on the original $w$ has
+additive error at most $C_*\sqrt{a_h}+\Delta_n$ relative to these
+operations. On the outer basic word the cumulative exponent of $b$
+in the linear part starts and ends at zero and stays between $-n-1$
+and zero. Hence the product on any consecutive portion is at most
+$b^{n+1}$. Insertions add at most $\lfloor\eta n\rfloor$ slots, each
+with multiplier at most $b$. The replay error throughout is bounded by
+\[
+    2L_n b^{n+1+\lfloor\eta n\rfloor}\Delta_n=o(1)
+\]
+because $1+\eta<\gamma_0/2$. This includes the final output.
+The replay stays within $|w|\le5$ and meets the lattice hypotheses
+of Lemma~\ref{lem:exact}. Apply that lemma at the addition slot and
+return to the actual observations.
+\end{proof}
+
+\subsection{Propagation between readings}
+For a real $x$ let $\nint{x}=\lfloor x+1/2\rfloor$. Define integer
+digits of every input, including those outside $K$, by
+\begin{equation}\label{eq:digits}
+  m[k,l](z)=\nint{b^{k+1}z_l/L}-b\nint{b^k z_l/L}.
+\end{equation}
+They are bounded by $(b+1)/2$. The nearest integer at scale zero,
+$\nint{z_l/L}$, is always zero in the boxes.
+
+\begin{lem}[Recovery of a step]\label{lem:recover}
+One can fix $k_0$ independently of $C_*$. For all sufficiently
+large $n$ depending on $C_*$, if the next $H_{n+q}$ steps from an
+input have total price at most $b^{-\gamma_0(n+q)}$, then at that input
+\begin{equation}\label{eq:exactchange}
+       m[k,l](z')-m[k,l](z)=d[k,l]\qquad(0\le k<n,\ 0\le l<q),
+\end{equation}
+where $d$ is the integer digit change of that step.
+\end{lem}
+\begin{proof}
+First suppose $k_0\le k<n$. Choose $j\in[k+1,k+q]$ with $l(j)=l$.
+If Lemma~\ref{lem:read} applies at order $j$, the reading is within
+$H_j$ steps. At that time the distance of $b^{k+1}z_l/L$ from an
+integer is bounded by
+\[
+              D_0/(b-1)+(7/L)b^{k+1-j}<1/16 .
+\]
+When going from the input to the reading, contributions to this
+rescaled coordinate from columns up to $k$ are integers. Contributions
+from columns above $k$ can occur only at a pulse in some $I_u$
+with $u\ge k$, since a correction reaches at most one column further.
+All such arcs lie within $C k^{-20}$ of zero. In $H_{k+q}$ steps
+distinct exact phases are separated by at least $1/(4H_{k+q})$.
+Choose $k_0\ge2$ sufficiently large that $2C k^{-20}<1/(8H_{k+q})$
+for all $k\ge k_0$. This choice is independent of the error constant.
+For $n$ large, the phase perturbation over the full window is
+$o(1/H_{n+q})$. There can therefore be at most one such pulse.
+Its contribution above column $k$ is at most $10A/(b-1)$, while
+the sum of rescaled translation errors is bounded by
+\[
+       b^n C_*\sqrt{H_{n+q}}\, b^{-\gamma_0(n+q)/2}/L=o(1).
+\]
+It follows that \eqref{eq:coarse} holds at this scale as well.
+
+
+Here the use of Lemma~\ref{lem:read} can be made simultaneous for
+all $k$ under consideration. Increase $k_0$ to at least $n_0$.
+In the proof of that lemma at any $n_0\le j\le n+q$ the phase and
+translation errors may be replaced by
+$C_*\sqrt{H_{n+q}}\,b^{-\gamma_0(n+q)/2}$.
+Even with the largest amplification
+$2 L_{n+q} b^{n+q+1+\lfloor\eta(n+q)\rfloor}$ the resulting error
+tends to zero. The same bound on total price also enforces every
+required slot since $C_* b^{-\gamma_0(n+q)}<2^{-(n+q)}$.
+Thus no dependence of $k_0$ on $C_*$ is needed.
+
+For $k<k_0$ use the imposed condition \eqref{eq:coarse}. At each
+scale $k<n$ round the step after multiplying by $b^{k+1}/L$. The
+input is within $1/4$ of an integer and the noninteger remainder
+of the change is at most $10A/(b-1)+o(1)<1/4$. Consequently
+\[
+  \nint{b^{k+1} z_l'/L}-\nint{b^{k+1} z_l/L}
+       =\sum_{u=0}^k b^{k-u}d[u,l].
+\]
+Subtracting $b$ times the preceding scale proves \eqref{eq:exactchange}.
+\end{proof}
+
+\subsection{Summing the discrepancy}
+For each output $i$ define a bounded function, with the indices
+$(k,l)$ from \eqref{eq:layout},
+\[
+       \Phi_i(z)=\sum_{j\ge0}\lambda_{i,j}\,m[k,l](z).
+\]
+Its possible discontinuities cause no problem since we compare
+values on actual consecutive states.
+
+\begin{prop}[Uniform bound for a run]\label{prop:run}
+Every run satisfying the three conditions at the beginning of the
+section obeys
+\begin{equation}\label{eq:run}
+       \left|\sum_{h=0}^{m-1}n(h)-mv\right|
+                     \le C\left(1+\sum_{h=0}^{m-1}a_h\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+Write
+\[
+  E_h=\left|\Phi_i(z_{h+1})-\Phi_i(z_h)-r_i+e_i(h)\right|.
+\]
+It is bounded by a fixed constant. When the window in
+Lemma~\ref{lem:recover} succeeds at order $n$, we have $E_h\le C\rho^n$.
+Indeed all terms with $k<n$ agree with \eqref{eq:change}.
+For the remaining terms $j\ge\lfloor nq/p\rfloor-1$, and the
+weights have the geometric bound $A^{-j}$. Sum the tail for both
+the decoded digits and the integer changes and use \eqref{eq:weight}.
+
+For each $n$ sufficiently large, call a step bad at that order if the
+window is incomplete or exceeds the price threshold. The number of
+bad steps is bounded by
+\[
+       H_{n+q}\left(1+b^{\gamma_0(n+q)}
+                                      \sum_{h=0}^{m-1}a_h\right).
+\]
+The first term counts the terminal part, and each price belongs to at
+most $H_{n+q}$ windows of that length. For any step use its first bad
+order from a fixed sufficiently large starting order onward. If the
+preceding order is available, it succeeded. Otherwise use the fixed
+bound on $E_h$. This gives
+\[
+ \sum_h E_h
+ \le C\sum_{n\ge n_*}\rho^n H_{n+q}
+             \left(1+b^{\gamma_0(n+q)}\sum_h a_h\right)
+ \le C'\left(1+\sum_h a_h\right)
+\]
+by \eqref{eq:balance}. Telescope $\Phi_i$ and use \eqref{eq:output},
+where the error in the count of residue zero is at most one.
+\end{proof}

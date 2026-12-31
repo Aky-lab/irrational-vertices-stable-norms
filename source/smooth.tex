@@ -1,0 +1,214 @@
+\section{Smooth realization and arbitrary paths}\label{sec:smooth}
+
+We now realize the run estimate in a smooth flow. We give extension
+details because arbitrary assigned windings and confinement to a
+specified neighborhood will both be used for Theorem~\ref{thm:ball}.
+
+\subsection{Section and transitions}
+In a chart of $\T^d$ take coordinates $(y,z,w,u,v',\zeta)$ as described
+in Section~\ref{sec:device}, with $\zeta$ the unused coordinates.
+The chart is a scaled copy of an open Euclidean box large enough for
+all the following bounded inputs and outputs. Its spatial diameter can
+be made as small as desired. We call $v'$ a coordinate throughout
+this subsection, distinct from the target rotation $v$.
+
+Number the individual letters $\ell=1,\ldots,J$. A letter specifies
+a component, the residue, all binary outputs and correction choices,
+the clock wrap and the full operation on $w$ including any digit.
+There are finitely many letters. Put
+\[
+  H=4J+4,\qquad d_\ell=3\ell,\qquad
+  U_\ell=[d_\ell/H,(d_\ell+1)/H].
+\]
+The input strip of $\ell$ has $u\in U_\ell$, $v'\in[0,1]$.
+Use the box bounds
+\[
+      |y|\le2,\qquad |z|_\infty\le2,\qquad
+      |w|\le4,\qquad |\zeta|_\infty\le1 .
+\]
+On a neighborhood of each box the return map acts by
+\begin{equation}\label{eq:return}
+ \begin{split}
+   y^+&=y+\alpha-e_*,\qquad z^+=z+F_\ell(y),\qquad
+                     w^+=G_\ell(z,w),\\
+   u^+&=Hu-d_\ell,\qquad (v')^+=(v'+d_\ell)/H,\qquad
+                     \zeta^+=\zeta .
+ \end{split}
+\end{equation}
+Here $F_\ell$ is the smooth translation using the actual bump values,
+and $G_\ell$ is the operation in Section~\ref{sec:schedule}.
+Relative to the same chart lift at source and target, the lifted
+return also adds the integer vector \eqref{eq:output}.
+
+\begin{lem}[Suspension]\label{lem:susp}
+There is a smooth periodic time-dependent vector field $V$ with
+these returns and these lifts. It is at rest in the spatial coordinates
+on $0\le t\le1/4$. For each given positive width its trajectories
+from the boxes can be kept within that width of a fixed finite
+union of smooth arcs over $0\le t\le1$ in space-time.
+\end{lem}
+\begin{proof}
+First omit $F_\ell$. The input boxes are disjoint by $u$, and their
+affine images by $v'$. The linear maps have positive determinant.
+Slightly enlarge the boxes preserving these properties. In the chart,
+shrink them about their centers. Move the centers to distinct auxiliary
+points and then to the target centers, one at a time, keeping all other
+centers fixed during each move. Arrange the auxiliary points disjoint
+from the starting and ending centers. Assign to the move for each letter
+a loop with the required integer winding in the torus. All center
+paths can avoid the other stationary centers. In dimension at least
+two this follows by perturbing paths off finitely many points, without
+changing their homotopy classes. Smooth each parametrization to be
+constant near the ends of its allotted time.
+
+At the target centers change the linear parts by paths in the group
+of matrices of positive determinant at the small scale. All paths of
+matrices are bounded and the finitely many center paths have positive
+clearance during the moves. A sufficiently small shrink factor thus
+gives disjoint moving boxes throughout. Expand to their disjoint
+affine images. Extend the velocities of these embeddings to a global
+time-dependent vector field by cutoffs on the enlarged moving boxes.
+Take the cutoffs equal to one on neighborhoods of the original moving
+boxes and zero near the boundaries of the enlargements.
+
+Finally translate $z$ by the prescribed $F_\ell$, using the output
+$y$ to recover its input value and disjoint cutoffs in the output
+$v'$ strips. This shear is performed within the chart, using a
+further cutoff equal to one on the compact set swept out there.
+Run all steps in a compact subinterval of $(1/4,1)$. The lifts have
+the stated windings because chart moves contribute no extra winding.
+
+For the confinement assertion first fix a common spatial center and
+the time intervals of the moves. For each letter take the curve at
+this center except for its allotted winding, which follows any fixed
+smooth representative of the required loop, constant near its ends.
+These are the fixed arcs when paired with $t$. Shrink the chart about
+the common center, choose the auxiliary points there, and perform
+the obstacle-avoiding perturbations within any prescribed tolerance
+of the chosen curves. Finally shrink the moving boxes as needed.
+This proves the assertion also for closures of trajectories built
+from consecutive returns. A space-time translation changes the origin
+of the clock circle and preserves all displacements.
+\end{proof}
+
+\subsection{The cost of a violation}
+In the box for $\ell$ let $B_\ell$ be the compact set obtained by
+requiring the following two additional conditions.
+\begin{enumerate}
+\item $v'\in U_{\ell'}$ for a possible preceding letter $\ell'$,
+meaning the same component and the preceding residue.
+\item $\|b^{k+1}z_l/L\|_{\T}\le1/8$ for $0\le k<k_0$, $0\le l<q$.
+\end{enumerate}
+These finitely many coarse conditions hold for $z_l\in K$. A
+nonnegative smooth function can be chosen with zero set exactly
+$\bigcup_\ell B_\ell$. For example, cover its complement by countably
+many positive bump regions with supports in the complement and make
+the $j$th term have $C^j$ norm at most $2^{-j}$. Add the extra price
+of \eqref{eq:bumpprice} for the indicated letters and the following
+slot penalties, all localized by disjoint smooth cutoffs equal to
+one near the respective $B_\ell$.
+
+For each slot in each stage $n$ whose type differs from that of the
+letter, add a smooth bump in $y\bmod1$ of height $2^{-n}$, positive
+in the slot, constant at this height on the concentric half and zero
+off the slot. Use a single rescaled smooth shape, so that the sum of
+the $C^a$ norms at stage $n$ is at most
+$C_a L_n 2^{-n}\delta_n^{-a}$, summable for every $a$.
+Call the resulting function on the section $W$. Choose a smooth
+$\chi\ge0$ supported in $(0,1/4)$ of positive integral, and set
+\begin{equation}\label{eq:U}
+                  U(x,t)=\chi(t)W(x),\qquad X=(V,1).
+\end{equation}
+
+For any bi-infinite legal letter sequence $\ell_h$, the strip
+coordinates
+\[
+     u_h=\sum_{j\ge0}d_{\ell_{h+j}}H^{-j-1},\qquad
+     v'_h=\sum_{j\ge1}d_{\ell_{h-j}}H^{-j}
+\]
+satisfy \eqref{eq:return} in their indicated intervals. Pair them
+with the two-sided construction of Section~\ref{sec:exact}, the exact
+residue progression and $\zeta=0$. All sampled states lie in the
+sets $B_\ell$ and $W=0$. Thus $U=0$ along the entire trajectory.
+Its displacement on complete steps is the sum of \eqref{eq:output}
+up to bounded chart terms, by telescoping. The count bounds give
+$\Delta x=vT+O(1)$ on every interval, allowing two partial steps.
+
+
+\subsection{Sampling an inexact path}
+\begin{proof}[Proof of Theorem~\ref{thm:wind}]
+We first prove a bounded displacement error relative to a single
+component for paths with $\cE$ below a fixed small threshold $a_0$.
+On a subinterval of duration $s$ and price $a$ the lifted clock
+increment differs from $s$ by at most $\sqrt{sa}$. For a sufficiently
+long path take successive first hits of consecutive integer levels
+of the lifted clock, starting with the first level at or above the
+initial one. Stop when less than two units of duration remain. The
+first and last partial pieces have durations at most two, and each
+full step has duration $s_h\in[1/2,2]$ with $|s_h-1|\le\sqrt{2a_h}$,
+where $a_h$ is its price. A piece of bounded duration has bounded
+displacement by the velocity term in $\cE$.
+
+Let $x_h$ be the section states at these hits and $F$ the return
+map. Gronwall's inequality on a lifted full step gives distance at
+most $C\sqrt{a_h}$ from the integral curve of $X$ from its start,
+by Cauchy--Schwarz. This includes the effect of replacing $s_h$
+by one at the end, and holds for lifts with the same initial point.
+In particular
+\begin{equation}\label{eq:sampling}
+             \dist(x_{h+1},F x_h)\le C\sqrt{a_h},
+                 \qquad W(x_h)\le C a_h .
+\end{equation}
+For the latter assertion $\sqrt U$ is Lipschitz. Indeed bounded
+second derivatives and nonnegativity give $|\nabla U|^2\le C U$
+by testing along the negative gradient direction. Apply the resulting
+bound to $\sqrt{U+\delta}$ and let $\delta\downarrow0$. The exact
+trajectory has $\sqrt U\ge c\sqrt{W(x_h)}$ on a fixed positive-length
+interval of the initial quarter. Compare along the inexact trajectory
+there and take $L^2$ norms to obtain \eqref{eq:sampling}.
+
+By compactness, small enough $a_0$ puts every input in disjoint
+neighborhoods of the $B_\ell$ where all the formulas hold and the
+cutoffs equal one. Take the neighborhoods small enough to obtain
+\eqref{eq:coarse}, $|z|_\infty\le3$ and $|w|\le9/2$.
+In consecutive neighborhoods \eqref{eq:return} and
+\eqref{eq:sampling} force compatible letters, since the finite
+$v'$ strips are separated. More explicitly, on exact input boxes the
+output $v'$ lies in $U_\ell$. Failure of compatibility for paths
+of arbitrarily small price would, on passing to a limit of the two
+inputs, place this same coordinate in a disjoint preceding strip.
+
+Omit the last full step so that the last output used is also a sampled
+input. Between these inputs the chart errors in \eqref{eq:return} are
+$O(\sqrt{a_h})$. The assigned winding is the actual integer shift between
+the input and output chart lifts by the lifted estimate and smallness
+of $a_0$. To see this, the exact output from the first chart is in
+a fixed compact subchart, possibly larger than the input boxes. The
+scaled chart can be taken to have diameter less than $1/4$ on the
+unit torus. An error sufficiently small cannot change which translate
+contains the next input. Thus no per-step error has to be summed in
+the lift. The extra cost \eqref{eq:bumpprice} allows the integer update
+in place of the smooth one, with additional error $O(a_h)$ by
+\eqref{eq:sampling}. The slot condition of Section~\ref{sec:estimate}
+also follows from \eqref{eq:sampling}. Proposition~\ref{prop:run}
+applies, with some finite $C_*$. The chart endpoints contribute a
+bounded displacement, and $\Delta t$ on the retained steps equals
+their number. Restoring the omitted pieces, we obtain
+\[
+                    |\Delta x-v_i\Delta t|\le C
+\]
+for a single component $i$. Short paths admit this bound with any
+component.
+
+Split an arbitrary finite-price path into at most $1+\cE/a_0$
+pieces of price at most $a_0$. The sum $B$ of the negative parts of
+their time displacements is at most $\cE/4$, since on a piece of
+duration $s$ and price $a$ one has $\sqrt{sa}-s\le a/4$.
+If $\Delta t\ge0$, use the convex combination given by the positive
+time displacements, which sum to $\Delta t+B$. The difference
+between the signed combination and $\Delta t$ times this convex
+combination is at most $B\diam P$. If $\Delta t<0$ interchange
+positive and negative parts, using the smaller total for the error.
+Zero totals are immediate. Summing proves \eqref{eq:wind}, and
+the existence and confinement statements were proved above.
+\end{proof}

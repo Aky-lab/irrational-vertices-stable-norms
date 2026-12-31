@@ -1,0 +1,68 @@
+\section{Reading a moving coordinate}\label{sec:exact}
+
+The observation at the subtraction slot can be different from the one
+at the addition slot. We need an identity which allows this difference.
+
+\begin{lem}[Exact word]\label{lem:exact}
+Consider one scheduled block with the indicated insertions. For every
+constituent test of order $j$, including the outer one, suppose its
+observed coordinate has increments in $b^{-j}\Z$ during that test.
+\begin{enumerate}
+\item For any digit choices for which $|w|\le5$ at every input and
+output, every test restores its incoming $w$. For a test of order $j$
+the coordinate at its addition slot lies within $6b^{-j}$ of $K$.
+\item Conversely suppose all the observed coordinates are in $K$
+at every step. For any $|w_{\rm in}|\le4$, one can choose digits
+to restore the incoming value while keeping $|w|\le4$ throughout.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+After deleting complete inner tests which restore $w$ and deleting
+idle slots, call the two observations $z_A,z_S$. Their difference is
+in $b^{-j}\Z$, including all changes during the insertions.
+The $j$ reads followed by $j$ returns act by translation by an integer
+multiple of $b^{-j}$. Hence
+\[
+  w_{\rm out}-w_{\rm in}
+       =b^{j+1}\big(z_A-z_S+b^{-j}m\big)\in b\Z,\qquad m\in\Z .
+\]
+Boundedness forces equality to zero. At the end of the reads we have
+\[
+       b^j\left(z_A+b^{-j-1}w_{\rm in}
+                      -L\sum_{k=0}^{j-1} m_k b^{-k-1}\right).
+\]
+Its magnitude is at most five. The displayed prefix, with zero tail,
+belongs to $K$. This proves part 1 by induction from the innermost tests.
+
+For the converse, after removing $j$ digits the two tails agree.
+Indeed the difference of the tails, in units of $b^{-j}$, is an
+integer of magnitude at most $2LD_0/(b-1)<1$. Use the first $j$ digits
+of $z_A$ in the reads and the first $j$ digits of $z_S$ in reverse
+order in the returns. At the end of the returns the value is
+$z_S+b^{-j-1}w_{\rm in}$. In the middle the unperturbed tails or
+reconstructed suffixes have size at most $1/20$, with an additional
+error at most $4/b$. The contractions and final expansions keep
+the bound four. Every deleted inner test can now be performed starting
+with its specified incoming value, by induction. This works since the
+evolution of $z$ is independent of $w$.
+\end{proof}
+
+Choose a phase returning to the free set in both time directions
+unboundedly often, which is possible by recurrence and positive
+measure. Take the orbit of Lemma~\ref{lem:exists}. During each test of
+order $n$, the pulse exclusion in Lemma~\ref{lem:schedule} removes
+corrections in columns $k\ge n-1$. The last affected column is
+therefore at most $n-1$, so all changes are in $b^{-n}\Z$,
+including inside inserted tests. Each inner test also has the
+corresponding property at its own order. Take $w=0$ at the start
+of each maximal test and use part 2. At free times use $I$.
+This gives a two-sided schedule with all prescriptions respected,
+all velocities of the clock realized by the stated choices of $e_*$,
+and all signed counts as in Lemma~\ref{lem:exists}.
+
+\smallhead{Why the returns have free digits}
+During the reads one sees the prefix of the old value. During the
+returns one must reconstruct the prefix of the new value. The tails
+agree exactly, even though these two prefixes can differ. This is
+why the construction does not require the motion to stop while it is
+being checked.
